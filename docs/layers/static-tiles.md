@@ -30,6 +30,9 @@ Add an image file to your project directory. Now you can access this image in Ma
   - The row attribute allows you to set the row value of the static tile.
 - `src`
   - The src attribute lets you set the path to the image source of the static tile.
+    A relative URL is resolved against the document the `<map-tile>` is in: the
+    page for a tile in the page, the MapML document for a tile in a
+    `<map-layer src>` document or in a `<map-link>` response.
 - `zoom`
   - This allows you to set the zoom level the tile is rendered at. The zoom value should fall within the range of 0 to the maximum zoom level of a [projection](http://example.org/).
 
