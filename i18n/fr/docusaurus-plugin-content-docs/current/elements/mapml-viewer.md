@@ -106,6 +106,8 @@ Pour un guide complet sur la configuration et la personnalisation de la recherch
 `static` - un attribut "booléen". Il désactive l'interaction avec le clavier, ainsi que les fonctions de zoom et de déplacement de la 
 carte lorsqu'il est présent. Lorsqu'il n'est pas présent ou qu'il est supprimé, ces fonctions sont à nouveau activées.
 
+Une carte statique ne l'est plus en mode plein écran : le passage en plein écran supprime l'attribut `static`, et la sortie du plein écran le rétablit s'il était présent auparavant.
+
 ---
 
 ## Spécifications
