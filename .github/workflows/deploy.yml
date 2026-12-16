@@ -1,9 +1,13 @@
 name: Deploy to Github Pages
 
-on: [push]
+on:
+  push:
+    branches: [main]
 
 jobs:
   build-and-deploy:
+    # forks have this workflow too, but nowhere to deploy to
+    if: github.repository == 'Maps4HTML/web-map-doc'
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
