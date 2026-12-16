@@ -107,6 +107,8 @@ For a full guide to configuring and customizing search, see the [Search user gui
 `static` - a "boolean" attribute. It disables the keyboard interaction, and the zooming and dragging features with the map when it is 
 present. When it is not present or removed, these features are enabled again.
 
+A static map isn't static in fullscreen mode: entering fullscreen removes the `static` attribute, and exiting fullscreen puts it back if it was there before.
+
 ---
 
 ## Specifications
