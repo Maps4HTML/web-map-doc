@@ -11,6 +11,7 @@ L'élément `<map-link>` a plusieurs usages :
 - inclure des liens d’attribution des données de couche/d’attribution de licences dans le coin inférieur droit de la carte;
 - fournir des liens vers différents styles d’une couche, au moyen des valeurs rel `style` et `self`. Ces liens sont présentés à l’utilisateur sous forme d’affordances et peuvent être utilisés pour passer, par exemple, de la vue satellite à la vue carte d’une couche;
 - fournir des liens vers d’autres projections d’une couche, en utilisant la valeur rel `alternate`, conjointement avec l’attribut `projection="..."`. Ces liens sont automatiquement suivis par le polyfill, s’il y a lieu;
+- fournir des solutions de rechange dans différentes langues, avec l’attribut [`hreflang`](#hreflang) : le polyfill utilise celle qui est dans la langue de la carte;
 - fournir un modèle URL traité et converti en URL et extrait par le polyfill chaque fois que la carte requiert le rendu d’un nouveau contenu, comme un pavé, en utilisant les valeurs rel `tile`, `image`, `feature` et `query`, conjointement avec l’attribut  `tref="..."`. Ces liens sont automatiquement créés et suivis/importés, s’il y a lieu;
 - inclure des liens vers des graphiques de légende pour une couche. À l’heure actuelle, ces liens sont présentés comme des hyperliens, et non comme des graphiques;
 - fournir des liens vers des feuilles de style en cascade (CSS) et pmtiles en utilisant la valeur rel `stylesheet`, lesquelles sont importées automatiquement par le polyfill;
@@ -28,7 +29,7 @@ L’attribut `rel` désigne le type de ressource auquel il est lié. MapML défi
 | Value         | Description                                          	  |
 |--------------	|--------------------------------------------------------	|
 | `license`       | La valeur `href` renvoie à une ressource de description de licence pour la couche. L’attribut `title` est utilisé comme texte à afficher pour le lien. L’hyperlien est présenté dans le contrôle d’attribution, dans le coin inférieur droit de la fenêtre d’affichage de la carte.
-| `alternate`     | La valeur rel `alternate` est utilisée avec l’attribut `projection` pour fournir le lien vers une ressource de couche équivalente dans une projection différente de celle fournie par la ressource actuelle. Cette fonction peut être très utile pour offrir une expérience conviviale aux auteurs, lorsqu’un document cartographique peut être ajouté comme une couche à une carte qui affiche une projection différente de celle de la couche. Le polyfill « renverra » automatiquement à l’autre document de projection correspondant à celui de la carte. |
+| `alternate`     | La valeur rel `alternate` est utilisée avec l’attribut `projection` pour fournir le lien vers une ressource de couche équivalente dans une projection différente de celle fournie par la ressource actuelle. Cette fonction peut être très utile pour offrir une expérience conviviale aux auteurs, lorsqu’un document cartographique peut être ajouté comme une couche à une carte qui affiche une projection différente de celle de la couche. Le polyfill « renverra » automatiquement à l’autre document de projection correspondant à celui de la carte. Avec l’attribut [`hreflang`](#hreflang), elle fournit le lien vers une ressource de couche équivalente dans une autre langue, et le polyfill charge celle qui est dans la langue de la carte. |
 | `self`       | Le lien `self style` (ou `style self`) rel indique que le document actuel fait partie d’un ensemble d’autres styles nommés pour une couche. Les autres parties de l’ensemble sont des éléments `<map-link>` étiquetés avec la relation de lien `style`. Les autres parties de l’ensemble de styles autres ou différents pour la couche sont présentées à l’utilisateur comme un ensemble de choix mutuellement exclusifs. La couche actuelle est remplacée entièrement dès que l’utilisateur sélectionne l’un des choix. |
 | `style`      | La relation de lien `style` en soi désigne ce lien comme un style différent du style de la couche actuelle. Elle est souvent utilisée pour passer, par exemple, de la vue satellite à la vue cartographique d’une même couche. S’il est utilisé avec la relation de lien `self`, c.-à-d. `rel="self style"`, le document actuel est désigné comme une partie de l’ensemble des autres styles, et il est sélectionné dans l’affordance liée au contrôle de la couche pour le changement de style. |
 | `tile`       | Cette relation de lien est utilisée conjointement avec l’attribut `tref="..."` pour définir un modèle URL qui définit les ressources natives des pavés (serveur). Elle peut être utilisée conjointement avec l’attribut `type="..."` pour indiquer le type de support de la ressource distante, par exemple : `type="text/mapml"` indique au polyfill d’analyser la ressource extraite et de la présenter sous forme d’entités de carte. Cette relation de lien est utilisée avec les services des pavés cartographiques Web (WMTS) normalisés et leurs équivalents non normalisés. |
@@ -86,7 +87,60 @@ l'attribut `disabled` du `<map-layer>` ou `<map-extent>` est supprimé en consé
 ---
 ### `hreflang`
 
-Avis [désignation linguistique](https://datatracker.ietf.org/doc/html/rfc5646) concernant la ressource distante.
+La [langue](https://datatracker.ietf.org/doc/html/rfc5646) de la ressource
+liée, par exemple `en`, `fr` ou `fr-CA`. Utilisez-le pour offrir la même
+ressource dans plusieurs langues : le polyfill n’utilise que celle qui est
+dans la langue qui convient le mieux à la carte.
+
+- Les `<map-link>` qui ont la même valeur `rel` (p. ex. `stylesheet`, `tile`,
+  `image`, `features`, `query` ou `license`) et un `hreflang`, dans le même
+  parent, sont des solutions de rechange : seuls ceux dont le `hreflang`
+  correspond le mieux à la langue de la carte sont activés; les autres sont
+  [`disabled`](#disabled). Un `<map-link>` sans `hreflang` n’en fait pas
+  partie, et est toujours utilisé.
+- Les `<map-link rel="alternate" hreflang="..." href="...">` d’une couche
+  lient les documents qui sont la couche dans d’autres langues : la couche
+  charge celui qui est dans la langue de la carte. Un document devrait se
+  lister lui-même parmi eux, comme le font les pages HTML avec
+  `<link rel="alternate" hreflang>`, pour que sa propre langue soit connue;
+  le contenu en ligne indique sa langue avec l’attribut `<map-layer lang>`.
+
+La langue de la carte est le français ou l’anglais lorsque le
+`<mapml-viewer>` ou l’un de ses ancêtres (p. ex. `<html>`) a `lang="fr"` ou
+`lang="en"`, les langues dans lesquelles les contrôles de la carte sont
+offerts. Sinon, c’est la langue de votre navigateur : celle que fournit
+l’[extension MapML](../../extension/features), sinon la langue préférée de
+votre navigateur, sinon l’anglais.
+La meilleure correspondance est la même étiquette de langue, ou son préfixe
+(`fr` pour `fr-CA`), ou une autre étiquette de la même langue (`fr-FR` pour
+`fr-CA`); à défaut, `hreflang="x-default"`, puis l’anglais (`en`), puis la
+première des solutions de rechange. `x-default` n’est pas une langue : il
+désigne la solution de rechange à utiliser lorsqu’aucune n’est dans la langue
+de la carte, une convention issue de
+[Google Search](https://developers.google.com/search/docs/specialty/international/localized-versions?hl=fr#xdefault).
+
+`hreflang` remplace la [caractéristique média](#media) `prefers-lang`, qui
+est dépréciée.
+
+```html
+<map-layer label="Carte de base du Canada - Transport" checked>
+  <map-link rel="license" hreflang="en" title="Open Government Licence - Canada"
+    href="https://open.canada.ca/en/open-government-licence-canada"></map-link>
+  <map-link rel="license" hreflang="fr" title="Licence du gouvernement ouvert - Canada"
+    href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada"></map-link>
+  <map-link rel="stylesheet" type="application/pmtiles+stylesheet" hreflang="en" href="cbmt-en.js"></map-link>
+  <map-link rel="stylesheet" type="application/pmtiles+stylesheet" hreflang="fr" href="cbmt-fr.js"></map-link>
+  ...
+</map-layer>
+```
+
+```xml
+<!-- cbmt-fr.mapml; cbmt-en.mapml liste les deux mêmes liens -->
+<map-head>
+  <map-link rel="alternate" hreflang="en" href="cbmt-en.mapml"></map-link>
+  <map-link rel="alternate" hreflang="fr" href="cbmt-fr.mapml"></map-link>
+</map-head>
+```
 
 ---
 ### `tref`
