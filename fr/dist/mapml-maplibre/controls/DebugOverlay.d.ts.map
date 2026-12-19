@@ -1,0 +1,1 @@
+{"version":3,"file":"DebugOverlay.d.ts","sourceRoot":"","sources":["../../src/controls/DebugOverlay.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,0BAA0B,CAAC;AA8B5D;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAqCG;AACH,qBAAa,YAAY;;gBAoBX,MAAM,EAAE,WAAW;IAQ/B,IAAI,OAAO,IAAI,OAAO,CAErB;IAED,MAAM,IAAI,IAAI;IAyBd,OAAO,IAAI,IAAI;IAsBf,MAAM,IAAI,IAAI;CAiZf"}
