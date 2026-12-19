@@ -414,7 +414,7 @@ state of the queried map properties (projection, zoom, extent); any change to th
 | map-bottom-right-northing | Range of integers - **Decimal values are not supported.** |
 | prefers-map-content | Discrete string values - supported values include: `image`, `tile`, `feature`, `table`.  Preferences can be established via multi-select in the [MapML browser extension](../extension/features#select-map-content-preferences) |
 | prefers-color-scheme | Discrete string values - supported values are `light` and `dark` |
-| prefers-lang | 2-character language code returned by `navigator.language`, based on user's browser display language setting |
+| ~~prefers-lang~~ | Deprecated: offer alternatives in different languages with [`<map-link hreflang>`](../elements/link#hreflang) instead. 2-character language code returned by `navigator.language`, based on user's browser display language setting |
 
 ---
 
