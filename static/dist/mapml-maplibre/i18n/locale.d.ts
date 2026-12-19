@@ -41,6 +41,14 @@
  */
 /** Subset of locale keys consumed by MapML-MapLibre. Extend as porting progresses. */
 export interface Locale {
+    /**
+     * The locale's language (a BCP 47 tag), which `<map-link hreflang>`
+     * alternatives are chosen by: `en` and `fr` for the built-in
+     * locales, a `<map-options>` locale's own, and none for the default
+     * `M.options.locale`, whose language is unknown. Mirrors MapML.js's
+     * `locale.lang`.
+     */
+    lang?: string;
     cmBack: string;
     cmForward: string;
     cmReload: string;
@@ -232,6 +240,7 @@ export declare const LOCALE_KEYS: ReadonlyArray<keyof Locale>;
  * for keys the generated JSON lacks. Frozen
  * so authors can't accidentally mutate a shared object — mirrors
  * MapML.js's `M.options.localeEn` (a deep-copy taken at init time).
+ * Each has its language as `lang`, from its catalogue.
  */
 export declare const localeEn: Locale;
 export declare const localeFr: Locale;
