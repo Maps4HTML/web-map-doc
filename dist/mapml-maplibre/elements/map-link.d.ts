@@ -23,7 +23,7 @@ import type { GroupChild } from '../core/LayerGroup';
  */
 export declare class MapLink extends HTMLElement implements MapTileRunOwner {
     #private;
-    static readonly observedAttributes: readonly ["rel", "tref", "type", "tms", "disabled", "href", "media"];
+    static readonly observedAttributes: readonly ["rel", "tref", "type", "tms", "disabled", "href", "media", "hreflang"];
     get rel(): string;
     get tref(): string;
     get href(): string;

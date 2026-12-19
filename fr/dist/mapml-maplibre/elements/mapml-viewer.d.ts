@@ -688,7 +688,7 @@ export declare const MapmlViewerMixin: <T extends ViewerBase>(Base: T) => {
         /**
          * MapML-flavoured `matchMedia`. Returns a live `MediaQueryList`-shaped
          * matcher augmented with map-specific features (`map-projection`,
-         * `map-zoom`, `map-*-easting` / `map-*-northing`) plus `prefers-lang`
+         * `map-zoom`, `map-*-easting` / `map-*-northing`) plus `prefers-lang` (deprecated)
          * / `prefers-color-scheme` / `prefers-map-content`. See
          * [src/elements/matchMedia.ts](./matchMedia.ts) for the full feature
          * list and change-detection cadence. Mirrors MapML.js's
@@ -2233,7 +2233,7 @@ declare const MapmlViewer_base: {
         /**
          * MapML-flavoured `matchMedia`. Returns a live `MediaQueryList`-shaped
          * matcher augmented with map-specific features (`map-projection`,
-         * `map-zoom`, `map-*-easting` / `map-*-northing`) plus `prefers-lang`
+         * `map-zoom`, `map-*-easting` / `map-*-northing`) plus `prefers-lang` (deprecated)
          * / `prefers-color-scheme` / `prefers-map-content`. See
          * [src/elements/matchMedia.ts](./matchMedia.ts) for the full feature
          * list and change-detection cadence. Mirrors MapML.js's

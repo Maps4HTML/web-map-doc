@@ -15,7 +15,8 @@
  *   - `prefers-color-scheme` — delegated to `window.matchMedia`, so
  *     the same OS-level setting wins.
  *   - `prefers-lang`     — matches the primary subtag of
- *     `navigator.language`.
+ *     `navigator.language`. Deprecated: `<map-link hreflang>`
+ *     replaces it.
  *   - `prefers-map-content` — reads `M.options.contentPreference` (not
  *     wired in MapML-MapLibre yet; returns an empty list, matching
  *     upstream when the option is unset).
