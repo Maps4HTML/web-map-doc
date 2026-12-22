@@ -58446,7 +58446,7 @@ var yQ = `map-link[rel="stylesheet"][type="${hQ}"]:not([disabled])`, bQ = class 
 		if (!l.ok) return console.warn(`<map-link rel="query"> non-OK response for ${c}: HTTP ${l.status}`), [];
 		let u = (l.headers.get("Content-Type") ?? "").toLowerCase(), d = await l.text();
 		if (!this.#n) return [];
-		let f = Math.round(t.renderer.getZoom()), p = mW(u, d, e.lngLat.lng, e.lngLat.lat, i.units, t.locale, f, $H(i.getMeta("cs")?.getAttribute("content")));
+		let f = Math.round(t.renderer.getZoom()), p = mW(u, d, e.lngLat.lng, e.lngLat.lat, i.units, zF.options.locale, f, $H(i.getMeta("cs")?.getAttribute("content")));
 		for (let e of p) e.zoom !== void 0 && (e.zoom = this.#pe(e, e.zoom, t));
 		return p;
 	}
@@ -63361,7 +63361,7 @@ ${cle}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 	geojson2mapml(e, t = {}) {
 		let n = { ...t };
 		n.projection === void 0 && (n.projection = this.projection);
-		let r = HF(e, n, this.locale);
+		let r = HF(e, n);
 		return this.appendChild(r), r;
 	}
 	matchMedia(e) {

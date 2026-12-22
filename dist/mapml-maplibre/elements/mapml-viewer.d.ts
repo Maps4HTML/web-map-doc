@@ -680,6 +680,9 @@ export declare const MapmlViewerMixin: <T extends ViewerBase>(Base: T) => {
          * {@link geojsonToMapmlLayer} helper; the wrapper only supplies the
          * viewer's projection as the default (when the caller didn't
          * override it via `options.projection`) and appends the result.
+         * Its default label and property-table headings are in
+         * `M.options.locale`, not this viewer's `locale`, as in MapML.js
+         * (`Util.geojson2mapml`).
          *
          * @returns The appended `<map-layer>` element, so callers can chain
          *   further mutations (e.g. tweak the label, register listeners).
@@ -2225,6 +2228,9 @@ declare const MapmlViewer_base: {
          * {@link geojsonToMapmlLayer} helper; the wrapper only supplies the
          * viewer's projection as the default (when the caller didn't
          * override it via `options.projection`) and appends the result.
+         * Its default label and property-table headings are in
+         * `M.options.locale`, not this viewer's `locale`, as in MapML.js
+         * (`Util.geojson2mapml`).
          *
          * @returns The appended `<map-layer>` element, so callers can chain
          *   further mutations (e.g. tweak the label, register listeners).
