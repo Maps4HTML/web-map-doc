@@ -54,8 +54,9 @@ Cet élément contient le nom accessible de la caractéristique, affiché lorsqu
 
 Une caractéristique peut avoir plusieurs éléments `<map-featurecaption>` en
 différentes langues, indiquées par leur attribut `lang` : celui dont la langue
-convient le mieux à celle de la carte nomme la caractéristique, choisi comme
-l’est le [`<map-title>` d’une couche](../layer/#titres-en-différentes-langues).
+convient le mieux à celle de la carte nomme la caractéristique, choisi de façon
+semblable à la sélection du
+[`<map-title>` d’une couche](../layer/#titres-en-différentes-langues).
 Un `<map-featurecaption>` sans `lang` est dans la langue de son plus proche
 ancêtre qui en a un : celle de `<map-feature>`, de `<map-layer>`, du
 visualiseur ou de la page; dans un document extrait (ou une réponse à une
