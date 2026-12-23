@@ -52,6 +52,24 @@ de carte, par exemple 25 (en fonction de la projection).
 
 Cet élément contient le nom accessible de la caractéristique, affiché lorsque celle-ci est active à l’écran ou que l’on y place le pointeur de la souris.
 
+Une caractéristique peut avoir plusieurs éléments `<map-featurecaption>` en
+différentes langues, indiquées par leur attribut `lang` : celui dont la langue
+convient le mieux à celle de la carte nomme la caractéristique, choisi comme
+l’est le [`<map-title>` d’une couche](../layer/#titres-en-différentes-langues).
+Une légende sans `lang` est dans la langue de son plus proche ancêtre qui en a
+un : celle de `<map-layer>`, du visualiseur ou de la page; dans un document
+extrait (ou une réponse à une requête), celle de son `<mapml- lang>`. Donnez
+donc à chaque légende son propre `lang` lorsque la langue de la page peut
+différer :
+
+```html
+<map-feature>
+  <map-featurecaption lang="en">Parliament Hill</map-featurecaption>
+  <map-featurecaption lang="fr">Colline du Parlement</map-featurecaption>
+  ...
+</map-feature>
+```
+
 ---
 
 ### `<map-properties>`

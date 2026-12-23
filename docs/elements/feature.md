@@ -49,6 +49,22 @@ map viewer `projection`'s maximum value e.g. 25 (depending on the projection).
 
 This element contains the feature's accessible name, which is displayed when the feature is in focus or hovered.
 
+A feature may have several `<map-featurecaption>`s in different languages, marked
+by their `lang` attribute: the one in the language that best suits the map's
+names the feature, chosen as a [layer's `<map-title>`](../layer/#titles-in-different-languages)
+is. A caption without `lang` has the language of its nearest ancestor with one:
+the `<map-layer>`'s, the viewer's or the page's; in a fetched document (or a
+query response), its `<mapml- lang>`. So give every caption its own `lang` when
+the page's language may differ:
+
+```html
+<map-feature>
+  <map-featurecaption lang="en">Parliament Hill</map-featurecaption>
+  <map-featurecaption lang="fr">Colline du Parlement</map-featurecaption>
+  ...
+</map-feature>
+```
+
 ---
 
 ### `<map-properties>`
