@@ -33,6 +33,72 @@ Contient le chemin d’accès vers un document MapML.
 
 ---
 
+### `srclang`
+
+La [langue](https://datatracker.ietf.org/doc/html/rfc5646) du document MapML
+à l’adresse `src`, par exemple `en`, `fr` ou `fr-CA`, comme `srclang` l’est
+pour un `<track src>`. Utilisez-le, ou `lang` sur une couche au contenu en
+ligne, pour offrir la même couche en plusieurs langues : la carte n’utilise que
+les couches dans la langue qui lui convient le mieux.
+
+- Une couche qui a un `src` indique la langue de son document avec `srclang`.
+- Une couche au contenu en ligne (sans `src`) indique la langue de son contenu
+  avec son propre attribut `lang`; celui qu’elle hérite du visualiseur ou de
+  la page ne compte pas.
+
+```html
+<mapml-viewer projection="OSMTILE" lat="45" lon="-75" zoom="5" controls>
+  <map-layer src="https://example.org/mapml/en/roads" srclang="en" checked></map-layer>
+  <map-layer src="https://example.org/mapml/fr/roads" srclang="fr" checked></map-layer>
+  <map-layer lang="en" checked>
+    <map-title>Lakes</map-title>
+    ...contenu en anglais...
+  </map-layer>
+  <map-layer lang="fr" checked>
+    <map-title>Lacs</map-title>
+    ...contenu en français...
+  </map-layer>
+  <map-layer checked>
+    <map-title lang="en">Parks</map-title>
+    ...contenu en une seule langue, utilisé quelle que soit celle de la carte...
+  </map-layer>
+</mapml-viewer>
+```
+
+Parmi toutes les langues que donnent les couches du visualiseur, une seule est
+choisie, comme pour [`<map-link hreflang>`](../link#hreflang) : l’étiquette de
+langue de la carte ou son préfixe (`fr` pour `fr-CA`), sinon une autre
+étiquette de la même langue, sinon `x-default`, sinon l’anglais, sinon la
+première. La langue de la carte est celle de l’interface du visualiseur :
+`lang="fr"` ou `lang="en"` sur le visualiseur ou un de ses ancêtres, sinon
+celle du navigateur. Les couches dans les autres langues sont écartées : elles
+ne sont ni extraites, ni dessinées, ni listées dans le contrôle des couches,
+quels que soient leurs `checked`, `media` ou `src`. Chaque couche est choisie
+ou non lorsqu’elle est ajoutée à la carte, par rapport aux couches du
+visualiseur à ce moment, et le choix est conservé : changer ensuite la langue
+de la carte n’entraîne pas un nouveau choix.
+
+:::caution
+
+Ne donnez `srclang`, ou `lang` sur un `<map-layer>` au contenu en ligne,
+**qu’à une couche qui a des versions dans d’autres langues**. Une couche qui
+n’en a pas (ou qui a `srclang=""` ou `lang=""`) est toujours utilisée. Une
+couche qui n’existe qu’en anglais, avec `<map-layer lang="en">`, est écartée
+d’une carte en français dès qu’une autre couche est en français. Indiquez
+plutôt la langue du contenu d’une telle couche sur ce contenu
+(`<map-title lang="en">`, `<map-feature lang="en">`, ...), pour que les
+technologies d’assistance le lisent quand même dans sa langue; un document
+extrait l’indique avec `<mapml- lang>`.
+
+:::
+
+Un document extrait qui ne se liste pas lui-même parmi ses
+[`<map-link rel="alternate" hreflang>`](../link#hreflang) est considéré comme
+étant dans le `srclang` de sa couche, qui détermine si l’une de ces solutions
+de rechange convient mieux à la carte.
+
+---
+
 ### `checked`
 
 L’attribut `<map-layer checked>` et la valeur « property » sont boolean. Si elle est présente, la valeur « property » vérifiée est considérée comme ‘true’; si elle n’est pas présente, la valeur « property » est 'false'. Notez que c’est la _présence_ de l’attribut qui fait que la valeur est « true », et non la valeur de l’attribut. Par exemple, l’attribut `checked="false"` s’avère en fait être « checked », [comme il est décrit dans MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes#boolean_attributes).
@@ -63,7 +129,7 @@ Un `<map-title>` sans `lang` est dans la langue de son plus proche ancêtre qui 
 </map-layer>
 ```
 
-Dans une page en français, un `<map-title>Roads</map-title>` sans `lang` serait considéré comme français, tout comme son voisin français, et le premier des deux serait utilisé.
+Dans une page en français, un `<map-title>Roads</map-title>` sans `lang` serait considéré comme français, tout comme son voisin français, et le premier des deux serait utilisé. Indiquez la langue des titres sur les titres, et non avec `lang` sur le `<map-layer>`, qui fait de la couche l’une des versions d’une couche en différentes langues (voir [`srclang`](#srclang)).
 
 ---
 

@@ -37,6 +37,69 @@ Contains the path to a MapML document.
 
 ---
 
+### `srclang`
+
+The [language](https://datatracker.ietf.org/doc/html/rfc5646) of the MapML
+document at `src`, e.g. `en`, `fr` or `fr-CA`, as `srclang` is for a
+`<track src>`. Use it, or `lang` on a layer with inline content, to offer the
+same layer in several languages: the map uses only the layers in the language
+that suits it best.
+
+- A layer with `src` gives its document's language with `srclang`.
+- A layer with inline content (no `src`) gives its content's language with its
+  own `lang` attribute; one it inherits from the viewer or the page doesn't
+  count.
+
+```html
+<mapml-viewer projection="OSMTILE" lat="45" lon="-75" zoom="5" controls>
+  <map-layer src="https://example.org/mapml/en/roads" srclang="en" checked></map-layer>
+  <map-layer src="https://example.org/mapml/fr/roads" srclang="fr" checked></map-layer>
+  <map-layer lang="en" checked>
+    <map-title>Lakes</map-title>
+    ...English content...
+  </map-layer>
+  <map-layer lang="fr" checked>
+    <map-title>Lacs</map-title>
+    ...French content...
+  </map-layer>
+  <map-layer checked>
+    <map-title lang="en">Parks</map-title>
+    ...content in one language only, used whatever the map's...
+  </map-layer>
+</mapml-viewer>
+```
+
+Of all the languages the viewer's layers give, one is chosen, as for
+[`<map-link hreflang>`](../link#hreflang): the map's language tag or its
+prefix (`fr` for `fr-CA`), else another tag of the same language, else
+`x-default`, else English, else the first. The map's language is that of the
+viewer's interface: `lang="fr"` or `lang="en"` on the viewer or an ancestor,
+else the browser's. The layers in the other languages are left out: they
+aren't fetched, drawn or listed in the layer control, whatever their
+`checked`, `media` or `src`. Each layer is chosen or not as it is added to the
+map, against the viewer's layers at the time, and the choice is kept: changing
+the map's language later doesn't choose again.
+
+:::caution
+
+Give `srclang`, or `lang` on a `<map-layer>` with inline content, **only to a
+layer that has versions in other languages**. A layer without it (or with
+`srclang=""` or `lang=""`) is always used. A layer that exists in English only,
+with `<map-layer lang="en">`, is left out of a French map as soon as another
+layer is in French. Mark the language of such a layer's content on the
+content instead (`<map-title lang="en">`, `<map-feature lang="en">`, ...), so
+that assistive technologies still read it in its own language; a fetched
+document marks it with `<mapml- lang>`.
+
+:::
+
+A fetched document that doesn't list itself among its
+[`<map-link rel="alternate" hreflang>`](../link#hreflang)s is taken to be in
+its layer's `srclang`, which decides whether one of those alternates suits
+the map better.
+
+---
+
 ### `checked`
 
 The `<map-layer checked>` attribute and property is boolean. When present,
@@ -86,6 +149,9 @@ when the same layer is used in pages in different languages:
 
 In a French page, a `<map-title>Roads</map-title>` without `lang` would be taken
 to be French, as would its French sibling, and the first of them would be used.
+Mark titles' languages on the titles, not with `lang` on the `<map-layer>`,
+which makes the layer one of the versions of a layer in different languages
+(see [`srclang`](#srclang)).
 
 ---
 

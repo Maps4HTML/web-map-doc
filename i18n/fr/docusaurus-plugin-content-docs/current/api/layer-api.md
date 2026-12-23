@@ -112,6 +112,12 @@ let opacity = layer.opacity;
 
 Reflète l'attribut [media](../elements/layer#media) de l'élément `<map-layer>`.
 
+### srclang
+
+Reflète l'attribut [srclang](../elements/layer#srclang) de l'élément
+`<map-layer>` : la langue du document à l’adresse `src`, ou `''` sans
+l’attribut.
+
 ### extent
 
 `HTMLLayerElement.extent` fournit un accès en LECTURE SEULE aux coordonnées en 
