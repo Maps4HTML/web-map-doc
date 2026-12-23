@@ -13,6 +13,31 @@ est focalisé, car il est utilisé pour générer la valeur de l'attribut
 
 <iframe src="../../../demo/map-caption-demo/" title="MapML Demo" height="410" width="100%" scrolling="no" frameBorder="0"></iframe>
 
+## Légendes en différentes langues
+
+Une carte peut avoir plusieurs éléments `<map-caption>` en différentes langues,
+indiquées par leur attribut `lang`. Celui dont la langue convient le mieux à celle
+de la carte nomme la carte (la langue de la carte est celle de son interface :
+`lang="fr"` ou `lang="en"` sur le visualiseur ou un de ses ancêtres, sinon celle
+du navigateur), choisi comme l’est le
+[`<map-title>` d’une couche](../layer/#titres-en-différentes-langues) : la même
+étiquette de langue ou son préfixe (`fr` pour `fr-CA`), sinon une autre étiquette
+de la même langue, sinon une légende sans langue, sinon l’anglais, sinon la
+première légende.
+
+Un `<map-caption>` sans `lang` est dans la langue de son plus proche ancêtre qui
+en a un, comme en HTML : celle du `<mapml-viewer>` ou de la page. Donnez donc à
+_chaque_ légende son propre `lang` lorsque la même carte figure dans des pages en
+différentes langues :
+
+```html
+<mapml-viewer projection="OSMTILE" zoom="3" lat="56" lon="-96" controls>
+  <map-caption lang="en">Canada's provincial and territorial capitals</map-caption>
+  <map-caption lang="fr">Les capitales provinciales et territoriales du Canada</map-caption>
+  ...
+</mapml-viewer>
+```
+
 ---
 
 ## Spécifications
