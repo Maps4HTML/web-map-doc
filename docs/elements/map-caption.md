@@ -13,6 +13,18 @@ element child of `<mapml-viewer>`.
 
 <iframe src="../../../demo/map-caption-demo/" title="MapML Demo" height="410" width="100%" scrolling="no" frameBorder="0"></iframe>
 
+## Captions in different languages
+
+A map may have several `<map-caption>`s in different languages, each marked with its own `lang`. The one in the map's language names the map, or the English one if no caption is in the map's language. The map's language is fr or en when the viewer or an ancestor says so with `lang`; otherwise, as with `lang=""` here, it is the browser's.
+
+```html
+<mapml-viewer lang="" projection="OSMTILE" zoom="3" lat="56" lon="-96" controls>
+  <map-caption lang="en">Canada's provincial and territorial capitals</map-caption>
+  <map-caption lang="fr">Les capitales provinciales et territoriales du Canada</map-caption>
+  ...
+</mapml-viewer>
+```
+
 ---
 
 ## Specifications

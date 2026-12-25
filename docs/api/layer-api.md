@@ -129,6 +129,12 @@ let opacity = layer.opacity;
 
 Reflects the [media](../elements/layer#media) attribute of the `<layer->` element.
 
+### srclang
+
+Reflects the [srclang](../elements/layer#srclang) attribute of the
+`<map-layer>` element: the language of the document at `src`, or `''` without
+the attribute.
+
 ### extent
 
 `HTMLLayerElement.extent` provides READ-ONLY access to the top left 

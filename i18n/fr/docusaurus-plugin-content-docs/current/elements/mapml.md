@@ -61,7 +61,8 @@ L’élément `<map-head>` est le premier élément enfant de l’élément `<ma
 
 #### Éléments enfants
   - `<map-title>`
-    - L’élément titre devrait constituer le seul et unique élément de titre compris dans l’élément de tête. Il devrait contenir une chaîne de texte fournissant une description du document. Il peut être utilisé comme titre de signet.
+    - L’élément titre devrait constituer le seul et unique élément de titre compris dans l’élément de tête, à moins qu’il y en ait plusieurs en différentes langues. Il devrait contenir une chaîne de texte fournissant une description du document. Il peut être utilisé comme titre de signet.
+    - Les titres en différentes langues ont chacun un attribut `lang` (l’un d’eux peut plutôt hériter de celui de `<mapml- lang>`) : celui dont la langue convient le mieux à celle de la carte nomme la couche, comme le décrit l’attribut [`label` de `<map-layer>`](../layer/#titres-en-différentes-langues).
   - `<map-base>`
     - L’élément « base » sert à déterminer l’URL qui servira d’URL de base afin de résoudre les URL relatives plus loin dans le document.
     - Un document MapML doit contenir un seul élément `<map-base>`  et celui-ci doit être inclus dans le contenu de l’élément `<map-head>` avant tout élément MapML susceptible de porter une URL aux fins de résolution, notamment l’élément `<map-link>`.

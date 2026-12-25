@@ -10,7 +10,32 @@ There are several additional requirements that are addressed by the extension.
 
 ### Localization
 
-By default, the extension uses the browser's locale to display any `<mapml-viewer>` UI in the user's locale. Note that if the UI is not localized to your browser's language, it is likely because there currently exists no translation of the UI strings for your locale.  Localization contributions are welcome.  Languages that are available at the time of writing are english, french and swedish.
+By default, the extension uses the browser's locale to display any `<mapml-viewer>` UI in the user's locale. Note that if the UI is not localized to your browser's language, it is likely because there currently exists no translation of the UI strings for your locale.  Localization contributions are welcome.  Languages that are available at the time of writing are English, French, Japanese, Swedish and Ukrainian.
+
+### Choose the map language
+
+To use a language other than your browser's for maps, choose it from the "Map
+language" list in the extension's "Language" settings: one of the languages
+the extension has map controls in, or "Other…" to type a
+[language tag](https://www.rfc-editor.org/info/bcp47), such as `de` or `fr-CA`,
+then press Enter. Choose "Browser (Default)" to use your browser's language
+again. The extension reloads the current tab to apply your choice.
+
+The map language sets:
+
+- the language of the map's controls, menus and announcements: the chosen
+  language's [if the extension supports it](#localization), otherwise English;
+- which of a layer's alternatives in different languages the map uses: when a
+  map author offers a layer, or its styles, tiles, licence and so on, in
+  several languages, with [`<map-link hreflang>`](../elements/link#hreflang),
+  the map uses the one in the chosen language.
+
+This lets you, for example, check a map's content in each of its languages
+without changing your browser's language settings, which can be troublesome if you aren't able to read the language you're testing.
+
+The choice doesn't apply to maps in pages that give their language as English
+or French, with `lang="en"` or `lang="fr"` on the `<mapml-viewer>` or one of
+its ancestors, such as `<html>`: such maps are in the page's language.
 
 ### Feature Indexing
 
