@@ -117,6 +117,14 @@ export declare class MapLayer extends HTMLElement implements MapTileRunOwner {
      */
     get media(): string;
     set media(value: string);
+    /**
+     * The language of the document at `src`, as `<track srclang>`: of
+     * the viewer's layers in different languages, only those in the one
+     * that suits the map's are used ({@link isLayerLanguageExcluded}).
+     * Reflects the attribute, `''` without it. MapML.js layer.js.
+     */
+    get srclang(): string;
+    set srclang(value: string);
     get label(): string;
     /**
      * Ports MapML.js's `set label(val)` (`src/layer.js`): reflects to the

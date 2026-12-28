@@ -1,3 +1,4 @@
+import './i18n/mapOptionsReady';
 import { MapmlViewer } from './elements/mapml-viewer';
 import { WebMap } from './elements/web-map';
 import { MapArea } from './elements/map-area';

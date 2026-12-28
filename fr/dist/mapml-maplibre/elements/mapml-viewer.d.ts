@@ -23,7 +23,6 @@ import { type Locale } from '../i18n/locale';
 import type { MapLayer } from './map-layer';
 import type { MapExtent } from './map-extent';
 import type { MapLink } from './map-link';
-import type { MapCaption } from './map-caption';
 /**
  * `<mapml-viewer>` — top-level MapML map element.
  *
@@ -262,7 +261,7 @@ export declare const MapmlViewerMixin: <T extends ViewerBase>(Base: T) => {
          * MapML.js's behaviour is to abandon aria-label when the originally
          * adopted caption is removed, even if a sibling caption remains.
          */
-        "__#private@#trackedCaption": MapCaption | null;
+        "__#private@#trackedCaption": Element | null;
         /**
          * The last `aria-label` value we wrote. Used to detect author
          * overrides: if `getAttribute('aria-label')` differs from this,
@@ -1234,10 +1233,10 @@ export declare const MapmlViewerMixin: <T extends ViewerBase>(Base: T) => {
          *     differs from what we last wrote), release management and
          *     never touch aria-label again unless it's cleared.
          *
-         * "First" means the first descendant in tree order — same as
-         * MapML.js's `this.querySelector('map-caption')`. Nested captions
-         * inside `<map-layer>` are eligible if they precede any top-level
-         * caption, matching MapML.js.
+         * "First" means the viewer's own (child) `<map-caption>` that
+         * `mapCaption` picks: the first, or of several in different
+         * languages, the one in the map's language (MapML.js
+         * `Util.mapCaption`). A caption inside a `<map-layer>` isn't one.
          */
         "__#private@#syncCaptionAriaLabel"(): void;
         /**
@@ -1810,7 +1809,7 @@ declare const MapmlViewer_base: {
          * MapML.js's behaviour is to abandon aria-label when the originally
          * adopted caption is removed, even if a sibling caption remains.
          */
-        "__#private@#trackedCaption": MapCaption | null;
+        "__#private@#trackedCaption": Element | null;
         /**
          * The last `aria-label` value we wrote. Used to detect author
          * overrides: if `getAttribute('aria-label')` differs from this,
@@ -2782,10 +2781,10 @@ declare const MapmlViewer_base: {
          *     differs from what we last wrote), release management and
          *     never touch aria-label again unless it's cleared.
          *
-         * "First" means the first descendant in tree order — same as
-         * MapML.js's `this.querySelector('map-caption')`. Nested captions
-         * inside `<map-layer>` are eligible if they precede any top-level
-         * caption, matching MapML.js.
+         * "First" means the viewer's own (child) `<map-caption>` that
+         * `mapCaption` picks: the first, or of several in different
+         * languages, the one in the map's language (MapML.js
+         * `Util.mapCaption`). A caption inside a `<map-layer>` isn't one.
          */
         "__#private@#syncCaptionAriaLabel"(): void;
         /**

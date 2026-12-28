@@ -69,7 +69,11 @@ export declare class MapFeature extends HTMLElement {
     set max(value: number);
     /** The (first) direct-child `<map-geometry>` element, or `null`. */
     get geometryEl(): Element | null;
-    /** Accessible name from the direct-child `<map-featurecaption>`, trimmed. */
+    /**
+     * Accessible name from the direct-child `<map-featurecaption>`,
+     * trimmed: of several, the one in the language that best suits the
+     * viewer's (MapML.js `Util.featureCaption`).
+     */
     get featureCaption(): string;
     /** The (first) direct-child `<map-properties>` element, or `null`. */
     get propertiesEl(): Element | null;
