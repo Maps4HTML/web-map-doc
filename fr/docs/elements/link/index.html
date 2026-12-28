@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">&lt;map-link&gt; | &lt;mapml-viewer&gt; documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="http://maps4html.org/web-map-doc/fr/docs/elements/link/"><meta data-rh="true" property="og:locale" content="fr"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="fr"><meta data-rh="true" name="docsearch:language" content="fr"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="&lt;map-link&gt; | &lt;mapml-viewer&gt; documentation"><meta data-rh="true" name="description" content="L’élément ` est un élément HTML link étendu utilisé dans les cartes Web. La majorité des extensions se concentrent sur les nouvelles valeurs proposées de l’attribut rel`."><meta data-rh="true" property="og:description" content="L’élément ` est un élément HTML link étendu utilisé dans les cartes Web. La majorité des extensions se concentrent sur les nouvelles valeurs proposées de l’attribut rel`."><link data-rh="true" rel="icon" href="https://maps4html.org/favicon.ico"><link data-rh="true" rel="canonical" href="http://maps4html.org/web-map-doc/fr/docs/elements/link/"><link data-rh="true" rel="alternate" href="http://maps4html.org/web-map-doc/docs/elements/link/" hreflang="en"><link data-rh="true" rel="alternate" href="http://maps4html.org/web-map-doc/fr/docs/elements/link/" hreflang="fr"><link data-rh="true" rel="alternate" href="http://maps4html.org/web-map-doc/docs/elements/link/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"<map-link>","item":"http://maps4html.org/web-map-doc/fr/docs/elements/link/"}]}</script><link rel="stylesheet" href="/web-map-doc/fr/assets/css/styles.a6397de7.css">
-<script src="/web-map-doc/fr/assets/js/runtime~main.87a699de.js" defer="defer"></script>
+<script src="/web-map-doc/fr/assets/js/runtime~main.4c52fdbd.js" defer="defer"></script>
 <script src="/web-map-doc/fr/assets/js/main.f1bdf74b.js" defer="defer"></script>
 </head>
 <body>
@@ -54,8 +54,8 @@ l&#x27;attribut <code>disabled</code> du <code>&lt;map-layer&gt;</code> ou <code
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="hreflang"><code>hreflang</code><a href="#hreflang" class="hash-link" aria-label="Lien direct vers le titre" title="Lien direct vers le titre" translate="no">​</a></h3>
 <p>La <a href="https://datatracker.ietf.org/doc/html/rfc5646" target="_blank" rel="noopener noreferrer" class="">langue</a> de la ressource
 liée, par exemple <code>en</code>, <code>fr</code> ou <code>fr-CA</code>. Utilisez-le pour offrir la même
-ressource dans plusieurs langues : le polyfill n’utilise que celle qui est
-dans la langue qui convient le mieux à la carte.</p>
+ressource dans plusieurs langues : le polyfill n’utilise que celle dont la
+langue correspond le mieux à celle de la carte.</p>
 <ul>
 <li class="">Les <code>&lt;map-link&gt;</code> qui ont la même valeur <code>rel</code> (p. ex. <code>stylesheet</code>, <code>tile</code>,
 <code>image</code>, <code>features</code>, <code>query</code> ou <code>license</code>) et un <code>hreflang</code>, dans le même
@@ -67,9 +67,16 @@ partie, et est toujours utilisé.</li>
 lient les documents qui sont la couche dans d’autres langues : la couche
 charge celui qui est dans la langue de la carte. Un document devrait se
 lister lui-même parmi eux, comme le font les pages HTML avec
-<code>&lt;link rel=&quot;alternate&quot; hreflang&gt;</code>, pour que sa propre langue soit connue;
-le contenu en ligne indique sa langue avec l’attribut <code>&lt;map-layer lang&gt;</code>.</li>
+<code>&lt;link rel=&quot;alternate&quot; hreflang&gt;</code>, pour que sa propre langue soit connue
+(à défaut, c’est le <a class="" href="/web-map-doc/fr/docs/elements/layer#srclang"><code>srclang</code></a> de sa couche).</li>
 </ul>
+<p>Dans une page, listez de préférence les versions d’une couche en différentes
+langues comme des <code>&lt;map-layer&gt;</code>, avec <a class="" href="/web-map-doc/fr/docs/elements/layer#srclang"><code>srclang</code></a>, ou
+<code>lang</code> pour le contenu en ligne : la carte n’extrait alors que celle qu’elle
+utilise. Les liens <code>rel=&quot;alternate&quot;</code> d’un document servent là où aucune page
+ne peut les lister : un document MapML ouvert seul, une couche ajoutée par son
+URL, ou une page qui lie une seule URL et laisse l’éditeur du document en
+fournir les traductions.</p>
 <p>La langue de la carte est le français ou l’anglais lorsque le
 <code>&lt;mapml-viewer&gt;</code> ou l’un de ses ancêtres (p. ex. <code>&lt;html&gt;</code>) a <code>lang=&quot;fr&quot;</code> ou
 <code>lang=&quot;en&quot;</code>, les langues dans lesquelles les contrôles de la carte sont
