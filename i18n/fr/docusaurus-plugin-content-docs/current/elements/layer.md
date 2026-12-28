@@ -113,13 +113,13 @@ L’attribut `<map-layer hidden>` et la valeur « property » sont boolean. Si e
 
 ### `label`
 
-Le contenu en ligne utilise l’attribut  `label` comme étiquette de texte affichée de la couche dans le contrôle des couches. Dans le contenu extrait, l’attribut `label` est ignoré, et l’élément extrait `<map-title>` est utilisé. Le contenu en ligne peut aussi nommer la couche au moyen d’un élément enfant `<map-title>`, qui a préséance sur `label`.
+Le contenu en ligne utilise l’attribut  `label` comme étiquette de texte affichée de la couche dans le contrôle des couches. Dans le contenu extrait, l’attribut `label` est ignoré si le contenu extrait contient un élément `<map-title>`. Le contenu en ligne peut aussi nommer la couche au moyen d’un élément enfant `<map-title>`, qui a lui aussi préséance sur `label`.
 
 #### Titres en différentes langues
 
-Une couche peut avoir plusieurs éléments `<map-title>` en différentes langues, indiquées par leur attribut `lang`. Celui dont la langue convient le mieux à celle de la carte nomme la couche (la langue de la carte est celle de l’interface du visualiseur : `lang="fr"` ou `lang="en"` sur le visualiseur ou un de ses ancêtres, sinon celle du navigateur). La meilleure correspondance est la même étiquette de langue ou son préfixe (`fr` pour `fr-CA`), sinon une autre étiquette de la même langue, sinon un titre sans langue, sinon l’anglais, sinon le premier titre.
+Une couche peut avoir plusieurs éléments `<map-title>` en différentes langues, différenciés par leur attribut `lang`. Le titre dans la langue qui convient le mieux à celle de la carte donne son nom à la couche (la langue de la carte est celle de l’interface du visualiseur : `lang="fr"` ou `lang="en"` sur le visualiseur ou un de ses ancêtres, ou sinon celle du navigateur). La meilleure correspondance est la même étiquette de langue ou son préfixe (p. ex. `fr` est le préfixe de `fr-CA`), ou sinon une autre étiquette de la même langue avec un suffixe différent, ou sinon un titre sans langue, ou sinon l’anglais, ou enfin le premier `<map-title>` du contenu de la couche, dans l’ordre du document.
 
-Un `<map-title>` sans `lang` est dans la langue de son plus proche ancêtre qui en a un, comme en HTML : pour le contenu en ligne, celle de `<map-layer>`, du visualiseur ou de la page; dans un document extrait, celle de son `<mapml- lang>`. Donnez donc à _chaque_ titre son propre `lang` lorsque la même couche figure dans des pages en différentes langues :
+Un `<map-title>` sans attribut `lang` est dans la langue de son plus proche ancêtre qui en a un, comme en HTML : pour le contenu en ligne, celle de `<map-layer>`, du visualiseur ou de la page; dans un document extrait, celle de son `<mapml- lang>`. Donnez donc à _chaque_ titre son propre `lang` lorsque la même couche est destinée à être utilisée dans des pages en différentes langues :
 
 ```html
 <map-layer checked>

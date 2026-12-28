@@ -89,8 +89,8 @@ l'attribut `disabled` du `<map-layer>` ou `<map-extent>` est supprimé en consé
 
 La [langue](https://datatracker.ietf.org/doc/html/rfc5646) de la ressource
 liée, par exemple `en`, `fr` ou `fr-CA`. Utilisez-le pour offrir la même
-ressource dans plusieurs langues : le polyfill n’utilise que celle qui est
-dans la langue qui convient le mieux à la carte.
+ressource dans plusieurs langues : le polyfill n’utilise que celle dont la
+langue correspond le mieux à celle de la carte.
 
 - Les `<map-link>` qui ont la même valeur `rel` (p. ex. `stylesheet`, `tile`,
   `image`, `features`, `query` ou `license`) et un `hreflang`, dans le même

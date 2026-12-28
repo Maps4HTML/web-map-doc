@@ -101,8 +101,8 @@ If the layer and extent content that is loaded is visible, the `<map-layer>` or 
 
 The [language](https://datatracker.ietf.org/doc/html/rfc5646) of the linked
 resource, e.g. `en`, `fr` or `fr-CA`. Use it to offer the same resource in
-several languages: the polyfill uses only the one in the language that suits
-the map best.
+several languages: the polyfill uses only the one in the language that matches
+the map's language best.
 
 - `<map-link>`s with the same `rel` (e.g. `stylesheet`, `tile`, `image`,
   `features`, `query` or `license`) and an `hreflang`, in the same parent, are

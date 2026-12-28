@@ -19,7 +19,7 @@ Une carte peut avoir plusieurs éléments `<map-caption>` en différentes langue
 chacun marqué de son propre `lang`. Celui qui est dans la langue de la carte
 nomme la carte; à défaut, celui en anglais. La langue de la carte est `fr` ou
 `en` lorsque le visualiseur ou un de ses ancêtres l’indique au moyen de `lang`;
-sinon, comme avec `lang=""` ici, c’est celle du navigateur.
+sinon, comme avec `lang=""` ci-dessous, c’est celle du navigateur :
 
 ```html
 <mapml-viewer lang="" projection="OSMTILE" zoom="3" lat="56" lon="-96" controls>

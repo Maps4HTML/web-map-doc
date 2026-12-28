@@ -121,23 +121,24 @@ the layer is hidden in the layer control.
 ### `label`
 
 The `label` attribute is used by inline content as the displayed text label of the
-layer in the layer control.  In fetched content, the `label` attribute is ignored,
-and the fetched `<map-title>` element is used. Inline content may name the layer
-with a child `<map-title>` too, which takes precedence over `label`.
+layer in the layer control.  In fetched content, the `label` attribute is ignored if,
+the fetched content contains a `<map-title>` element. Inline content may name the layer
+with a child `<map-title>` too, which also takes precedence over `label`.
 
 #### Titles in different languages
 
-A layer may have several `<map-title>`s in different languages, marked by their
-`lang` attribute. The one in the language that best suits the map's names the
-layer (the map's language is that of the viewer's interface: `lang="fr"` or
-`lang="en"` on the viewer or an ancestor, else the browser's). The best match is
-the same language tag or its prefix (`fr` for `fr-CA`), else another tag of the
-same language, else a title in no language, else English, else the first title.
+A layer may have several `<map-title>`s in different languages, differentiated by their
+`lang` attribute. The title in the language that best suits the map's language gives the
+layer its name (the map's language is that of the viewer's interface: `lang="fr"` or
+`lang="en"` on the viewer or an ancestor, or else the browser's). The best match is
+the same language tag or its prefix (e.g. `fr` is the prefix for `fr-CA`), or else 
+another tag of the same language with a different suffix, or else a title in no language, 
+or else English, or finally, the first `<map-title>` in the layer content, in document order.
 
-A `<map-title>` without `lang` has the language of its nearest ancestor with one,
-as in HTML: for inline content, the `<map-layer>`'s, the viewer's or the page's;
+A `<map-title>` without a `lang` attribute has the language of its nearest ancestor 
+with one, as in HTML: for inline content, the `<map-layer>`'s, the viewer's or the page's;
 in a fetched document, its `<mapml- lang>`. So give _every_ title its own `lang`
-when the same layer is used in pages in different languages:
+when the same layer is intended to be used in pages in different languages:
 
 ```html
 <map-layer checked>
@@ -149,7 +150,7 @@ when the same layer is used in pages in different languages:
 
 In a French page, a `<map-title>Roads</map-title>` without `lang` would be taken
 to be French, as would its French sibling, and the first of them would be used.
-Mark titles' languages on the titles, not with `lang` on the `<map-layer>`,
+Mark up titles' languages on the titles, not with `lang` on the `<map-layer>`,
 which makes the layer one of the versions of a layer in different languages
 (see [`srclang`](#srclang)).
 
