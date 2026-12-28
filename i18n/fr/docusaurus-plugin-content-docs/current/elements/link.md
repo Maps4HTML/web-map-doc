@@ -89,8 +89,8 @@ l'attribut `disabled` du `<map-layer>` ou `<map-extent>` est supprimé en consé
 
 La [langue](https://datatracker.ietf.org/doc/html/rfc5646) de la ressource
 liée, par exemple `en`, `fr` ou `fr-CA`. Utilisez-le pour offrir la même
-ressource dans plusieurs langues : le polyfill n’utilise que celle qui est
-dans la langue qui convient le mieux à la carte.
+ressource dans plusieurs langues : le polyfill n’utilise que celle dont la
+langue correspond le mieux à celle de la carte.
 
 - Les `<map-link>` qui ont la même valeur `rel` (p. ex. `stylesheet`, `tile`,
   `image`, `features`, `query` ou `license`) et un `hreflang`, dans le même
@@ -102,8 +102,16 @@ dans la langue qui convient le mieux à la carte.
   lient les documents qui sont la couche dans d’autres langues : la couche
   charge celui qui est dans la langue de la carte. Un document devrait se
   lister lui-même parmi eux, comme le font les pages HTML avec
-  `<link rel="alternate" hreflang>`, pour que sa propre langue soit connue;
-  le contenu en ligne indique sa langue avec l’attribut `<map-layer lang>`.
+  `<link rel="alternate" hreflang>`, pour que sa propre langue soit connue
+  (à défaut, c’est le [`srclang`](../layer#srclang) de sa couche).
+
+Dans une page, listez de préférence les versions d’une couche en différentes
+langues comme des `<map-layer>`, avec [`srclang`](../layer#srclang), ou
+`lang` pour le contenu en ligne : la carte n’extrait alors que celle qu’elle
+utilise. Les liens `rel="alternate"` d’un document servent là où aucune page
+ne peut les lister : un document MapML ouvert seul, une couche ajoutée par son
+URL, ou une page qui lie une seule URL et laisse l’éditeur du document en
+fournir les traductions.
 
 La langue de la carte est le français ou l’anglais lorsque le
 `<mapml-viewer>` ou l’un de ses ancêtres (p. ex. `<html>`) a `lang="fr"` ou

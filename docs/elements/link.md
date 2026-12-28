@@ -101,8 +101,8 @@ If the layer and extent content that is loaded is visible, the `<map-layer>` or 
 
 The [language](https://datatracker.ietf.org/doc/html/rfc5646) of the linked
 resource, e.g. `en`, `fr` or `fr-CA`. Use it to offer the same resource in
-several languages: the polyfill uses only the one in the language that suits
-the map best.
+several languages: the polyfill uses only the one in the language that matches
+the map's language best.
 
 - `<map-link>`s with the same `rel` (e.g. `stylesheet`, `tile`, `image`,
   `features`, `query` or `license`) and an `hreflang`, in the same parent, are
@@ -113,8 +113,15 @@ the map best.
   documents that are the layer in other languages: the layer loads the one in
   the map's language. A document should list itself among them, as HTML pages
   do with `<link rel="alternate" hreflang>`, so that its own language is
-  known; inline content gives its language with the `<map-layer lang>`
-  attribute.
+  known (failing that, it is its layer's
+  [`srclang`](../layer#srclang)).
+
+In a page, prefer listing the versions of a layer in different languages as
+`<map-layer>`s, with [`srclang`](../layer#srclang), or `lang` for inline
+content: the map then fetches only the one it uses. A document's
+`rel="alternate"` links are for where there is no page to list them: a MapML
+document opened on its own, a layer added by its URL, or a page that links
+one URL and lets the document's publisher provide its translations.
 
 The map's language is French or English when the `<mapml-viewer>` or one of
 its ancestors (e.g. `<html>`) has `lang="fr"` or `lang="en"`, the languages

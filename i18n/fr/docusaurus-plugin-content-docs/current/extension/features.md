@@ -10,7 +10,39 @@ L’extension répond à plusieurs autres exigences.
 
 ### Localisation 
 
-Par défaut, l’extension utilise les paramètres de lieu du navigateur pour afficher une interface utilisateur `<mapml-viewer>` dans les paramètres de lieu de l’utilisateur. Notez que si la langue de l’interface utilisateur ne correspond pas à celle de votre navigateur, il est probable que les chaînes de l’interface utilisateur ne soient actuellement pas traduites pour vos paramètres de lieu. Les contributions en matière de localisation sont les bienvenues. Au moment de la rédaction du présent document, les langues disponibles sont l’anglais, le français et le suédois.
+Par défaut, l’extension utilise les paramètres de lieu du navigateur pour afficher une interface utilisateur `<mapml-viewer>` dans les paramètres de lieu de l’utilisateur. Notez que si la langue de l’interface utilisateur ne correspond pas à celle de votre navigateur, il est probable que les chaînes de l’interface utilisateur ne soient actuellement pas traduites pour vos paramètres de lieu. Les contributions en matière de localisation sont les bienvenues. Au moment de la rédaction du présent document, les langues disponibles sont l’anglais, le français, le japonais, le suédois et l’ukrainien.
+
+### Choisir la langue de la carte
+
+Pour que les cartes soient dans une autre langue que celle de votre navigateur,
+choisissez-la dans la liste « Map language » des paramètres « Language » de
+l’extension : l’une des langues dans lesquelles l’extension a les contrôles de
+la carte, ou « Other… » pour saisir une
+[étiquette de langue](https://www.rfc-editor.org/info/bcp47), comme `de` ou
+`fr-CA`, puis appuyez sur Entrée. Choisissez « Browser (Default) » pour
+revenir à la langue de votre navigateur. L’extension recharge l’onglet actif
+pour appliquer votre choix.
+
+La langue de la carte détermine :
+
+- la langue des contrôles, des menus et des annonces de la carte : celle qui
+  est choisie [si l’extension la prend en charge](#localisation), sinon
+  l’anglais ;
+- laquelle des versions d’une couche en différentes langues la carte utilise :
+  lorsqu’un auteur de carte offre une couche, ou ses styles, ses tuiles, sa
+  licence, etc., en plusieurs langues, avec
+  [`<map-link hreflang>`](../elements/link#hreflang), la carte utilise celle
+  dans la langue choisie.
+
+Cela vous permet, par exemple, de vérifier le contenu d’une carte dans chacune
+de ses langues sans modifier les paramètres de langue de votre navigateur, ce
+qui peut s’avérer difficile si vous ne savez pas lire la langue que vous
+vérifiez.
+
+Ce choix ne s’applique pas aux cartes des pages dont la langue est indiquée
+comme l’anglais ou le français, avec `lang="en"` ou `lang="fr"` sur le
+`<mapml-viewer>` ou l’un de ses ancêtres, comme `<html>` : ces cartes sont dans
+la langue de la page.
 
 ### Indexation d’entités
 

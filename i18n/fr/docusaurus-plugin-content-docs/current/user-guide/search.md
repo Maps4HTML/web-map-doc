@@ -59,7 +59,7 @@ L'[API de géocodage Photon](https://photon.komoot.io/) retourne du GeoJSON et f
 
 ## Gestionnaires de recherche personnalisés
 
-Le visualiseur déclenche deux [événements personnalisés](../api/mapml-viewer-api/#events) qui vous permettent d'intercepter et de remplacer le comportement par défaut :
+Le visualiseur déclenche deux [événements personnalisés](../api/mapml-viewer-api#événements) qui vous permettent d'intercepter et de remplacer le comportement par défaut :
 
 | Événement | Quand il se déclenche |
 |-----------|----------------------|

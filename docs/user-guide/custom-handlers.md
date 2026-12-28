@@ -157,7 +157,7 @@ viewer.addEventListener('mapsearch', (e) => {
 ```
 
 When the user clicks a result, the control navigates to that item's `bbox` or
-`lat`/`lng`.  The [`zoomToExtent`](../api/mapml-viewer-api/#zoomtoextent) call
+`lat`/`lng`.  The [`zoomToExtent`](../api/mapml-viewer-api#zoomtoextentwest-south-east-north) call
 above handles the initial auto-navigation to the first result when the search
 fires — matching the default handler's behaviour.
 
