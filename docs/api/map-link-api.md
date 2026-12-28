@@ -104,8 +104,8 @@ Needs to be implemented.
 |  | Spec | Viewer | API |
 |:---------------------------------------------------------------------------------|:------: |:-----: |:---: |
 | [**Properties**](#properties) | n/a | n/a | n/a |
-| [**Methods**](#methods) | n/a | n/a | n/a |
-| [**Events**](#events) | none | n/a | partial * |
+| **Methods** | n/a | n/a | n/a |
+| [**Events**](#tileloadstart-event) | none | n/a | partial * |
 
 <details>
 <summary>Exceptions *</summary>

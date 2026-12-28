@@ -13,7 +13,7 @@ Ce document reflète les modifications proposées à cette API et est en cours d
 
 ### media
 
-Reflète l'attribut [media](../elements/style#media) de l'élément `<map-style>`. Les requêtes média pour la carte peuvent inclure des propriétés de carte, notamment :  [projection](../../api/mapml-viewer-api#projection), [zoom](../../api/mapml-viewer-api#zoom), et [extent](../../api/mapml-viewer-api#extent).
+Reflète l'attribut [media](../elements/style#media) de l'élément `<map-style>`. Les requêtes média pour la carte peuvent inclure des propriétés de carte, notamment :  [projection](mapml-viewer-api#projection), [zoom](mapml-viewer-api#zoom), et [extent](mapml-viewer-api#extent).
 
 ## Spécifications
 
@@ -36,7 +36,7 @@ Reflète l'attribut [media](../elements/style#media) de l'élément `<map-style>
 |  | Spéc. | Visualiseur | API |
 |:---------------------------------------------------------------------------------|:------: |:-----: |:---: |
 | [**Propriétés**](#propriétés) | aucun | partiel | partiel |
-| [**Méthodes**](#méthodes) | s/o | s/o | s/o |
+| **Méthodes** | s/o | s/o | s/o |
 
 
 ---

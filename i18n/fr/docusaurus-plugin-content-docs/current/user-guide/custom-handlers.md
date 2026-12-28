@@ -139,7 +139,7 @@ viewer.addEventListener('mapsearch', (e) => {
 });
 ```
 
-Lorsque l'utilisateur clique sur un résultat, le contrôle navigue vers le `bbox` ou le `lat`/`lng` de cet élément. L'appel [`zoomToExtent`](../api/mapml-viewer-api/#zoomtoextent) ci-dessus gère la navigation automatique initiale vers le premier résultat lorsque la recherche se déclenche — reproduisant le comportement du gestionnaire par défaut.
+Lorsque l'utilisateur clique sur un résultat, le contrôle navigue vers le `bbox` ou le `lat`/`lng` de cet élément. L'appel [`zoomToExtent`](../api/mapml-viewer-api#zoomtoextentwest-south-east-north) ci-dessus gère la navigation automatique initiale vers le premier résultat lorsque la recherche se déclenche — reproduisant le comportement du gestionnaire par défaut.
 
 ## Afficher les résultats sur la carte (optionnel)
 

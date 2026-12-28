@@ -101,8 +101,8 @@ Dans cet exemple, `customTile` est une balise HTML `<p>`, mais vous  pouvez util
 |  | Spéc. | Visualiseur | API |
 |:---------------------------------------------------------------------------------|:------: |:-----: |:---: |
 | [**Propriétés**](#propriétés) | s/o | s/o | s/o |
-| [**Méthodes**](#méthodes) | s/o | s/o | s/o |
-| [**Evénements**](#evénements) | aucun | s/o | partiel * |
+| **Méthodes** | s/o | s/o | s/o |
+| [**Événements**](#événement-tileloadstart) | aucun | s/o | partiel * |
 
 
 <details>

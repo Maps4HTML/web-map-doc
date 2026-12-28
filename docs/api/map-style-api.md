@@ -13,8 +13,8 @@ API for map styles. This document reflects proposed changes to that API, and is 
 
 ### media
 
-Reflects the [media](../elements/style#media) attribute of the `<map-style>` element. Map media queries can include map properties including: [projection](../../api/mapml-viewer-api#projection), [zoom](../../api/mapml-viewer-api#zoom), 
-and [extent](../../api/mapml-viewer-api#extent).
+Reflects the [media](../elements/style#media) attribute of the `<map-style>` element. Map media queries can include map properties including: [projection](mapml-viewer-api#projection), [zoom](mapml-viewer-api#zoom), 
+and [extent](mapml-viewer-api#extent).
 
 ## Specifications
 
@@ -37,7 +37,7 @@ and [extent](../../api/mapml-viewer-api#extent).
 |  | Spec | Viewer | API |
 |:---------------------------------------------------------------------------------|:------: |:-----: |:---: |
 | [**Properties**](#properties) | none | partial| partial |
-| [**Methods**](#methods) | n/a | n/a | n/a|
+| **Methods** | n/a | n/a | n/a|
 
 
 ---
