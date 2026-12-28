@@ -123,7 +123,7 @@ export interface QueryFeatureProperties {
  * *Un*recognisable JSON / XML falls through to the iframe as well,
  * so the author still sees the body for debugging.
  */
-export declare function parseQueryResponse(contentType: string, body: string, clickLng: number, clickLat: number, projection: AnyProjection, locale: Locale, currentZoom: number, fallbackCs?: 'gcrs' | 'pcrs' | null): QueryFeatureProperties[];
+export declare function parseQueryResponse(contentType: string, body: string, clickLng: number, clickLat: number, projection: AnyProjection, locale: Locale, currentZoom: number, fallbackCs?: 'gcrs' | 'pcrs' | null, language?: string): QueryFeatureProperties[];
 /**
  * Heuristic: does a GeoJSON payload carry projected (non-WGS84)
  * coordinates? Ports MapML.js's `_hasProjectedCoordinates` from

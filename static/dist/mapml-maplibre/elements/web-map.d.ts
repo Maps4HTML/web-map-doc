@@ -33,7 +33,7 @@ declare const WebMap_base: {
         "__#private@#recentPointerDown": boolean;
         "__#private@#queryableAttrObserver": MutationObserver | null;
         "__#private@#captionObserver": MutationObserver | null;
-        "__#private@#trackedCaption": import("./map-caption").MapCaption | null;
+        "__#private@#trackedCaption": Element | null;
         "__#private@#lastWrittenAriaLabel": string | null;
         "__#private@#source": string | null;
         "__#private@#boundDropHandler": ((event: DragEvent) => void) | null;
@@ -166,8 +166,8 @@ declare const WebMap_base: {
         "__#private@#toggleControls"(): void;
         "__#private@#hideControls"(): void;
         "__#private@#showControls"(): void;
-        "__#private@#setControlsVisibility"(key: "search" | "nav" | "fullscreen" | "layerControl" | "reload" | "geolocate" | "scale" | "staticControl" | "compass" | "viewControl" | "featureIndexControl", hide: boolean): void;
-        "__#private@#controlElement"(key: "search" | "nav" | "fullscreen" | "layerControl" | "reload" | "geolocate" | "scale" | "staticControl" | "compass" | "viewControl" | "featureIndexControl"): HTMLElement | undefined;
+        "__#private@#setControlsVisibility"(key: "nav" | "search" | "fullscreen" | "layerControl" | "reload" | "geolocate" | "scale" | "staticControl" | "compass" | "viewControl" | "featureIndexControl", hide: boolean): void;
+        "__#private@#controlElement"(key: "nav" | "search" | "fullscreen" | "layerControl" | "reload" | "geolocate" | "scale" | "staticControl" | "compass" | "viewControl" | "featureIndexControl"): HTMLElement | undefined;
         "__#private@#installContextMenu"(): void;
         "__#private@#installDragDropHandlers"(): void;
         "__#private@#installPasteKeyHandler"(): void;
