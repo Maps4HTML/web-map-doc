@@ -1,4 +1,4 @@
-/*! MapML-OpenLayers, @maps4html/mapml 0.18.1 */
+/*! MapML-OpenLayers, @maps4html/mapml 1.0.0 */
 function Uv() {
   const i = Array.from(document.querySelectorAll("map-options[pending]"));
   return i.length ? new Promise((t) => {

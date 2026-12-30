@@ -1,4 +1,4 @@
-/*! MapML-MapLibre, @maps4html/mapml 0.18.1 */
+/*! MapML-MapLibre, @maps4html/mapml 1.0.0 */
 // \0rolldown/runtime.js
 var e = Object.defineProperty, t = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), n = (t, n) => {
 	let r = Object.setPrototypeOf({}, null);
